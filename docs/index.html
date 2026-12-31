@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Seat Reserved: an adversarial sticker · Lindsay Gross</title>
-    <meta name="description" content="Drag a small sticker across a photo and watch ResNet-34 decide it is looking at a toilet seat. An interactive adversarial patch demo by Lindsay Gross." />
+    <meta name="description" content="Put a small sticker on a photo and watch an image-recognition AI decide it is looking at a toilet seat. Try it on your own photos. By Lindsay Gross." />
     <meta property="og:title" content="Seat Reserved: an adversarial sticker" />
     <meta property="og:description" content="Drag a small sticker onto a photo and watch an image classifier decide it is looking at a toilet seat." />
     <meta property="og:type" content="website" />
@@ -35,7 +35,7 @@
         <section class="intro">
           <p class="label">Adversarial ML · Duke, Explainable AI, fall 2025</p>
           <h1>A sticker that makes an image classifier see a toilet seat.</h1>
-          <p class="dek">I trained one small round decal against ResNet-34. Put it on a photo and the model often stops seeing the dog, the bike or the burrito and reports a toilet seat instead. Drag it around to find where it works and where it fails.</p>
+          <p class="dek">Image-recognition AI looks at a photo and names what is in it. I trained one small round sticker that hijacks the answer. Put it on a photo of a dog, a bike or a burrito and the AI will often report a toilet seat instead. Try it on the photos below, or on one of your own.</p>
         </section>
 
         <section id="demo" class="demo" aria-label="Interactive demo">
@@ -54,12 +54,16 @@
           <div class="panel">
             <div class="readout" aria-live="polite">
               <div class="verdict">
-                <p class="label">ResNet-34 without the sticker</p>
+                <p class="label">1. Show the AI the original photo. It says:</p>
                 <p class="call" id="clean-call">&nbsp;</p>
               </div>
               <div class="verdict">
-                <p class="label">ResNet-34 with the sticker here</p>
+                <p class="label">2. Add the sticker. Now it says:</p>
                 <p class="call" id="adv-call">&nbsp;</p>
+                <p class="verdict-line" id="verdict">&nbsp;</p>
+              </div>
+              <div class="verdict">
+                <p class="label">The AI's top guesses with the sticker on</p>
                 <ol class="bars" id="bars"></ol>
               </div>
             </div>
@@ -68,6 +72,10 @@
               <fieldset>
                 <legend class="label">Photo</legend>
                 <div class="thumbs" id="thumbs"></div>
+                <div class="own">
+                  <label class="upload" id="own-label"><input type="file" id="own" accept="image/*" /><span>Try your own photo</span></label>
+                  <p class="mono muted" id="live-status">Take or pick a photo. It stays on your device: the AI model (about 37 MB) downloads once and runs in your browser.</p>
+                </div>
               </fieldset>
               <div class="control-row">
                 <fieldset>
@@ -79,12 +87,12 @@
                   <div class="seg" id="angles"></div>
                 </fieldset>
               </div>
-              <label class="check"><input type="checkbox" id="heat-toggle" /> <span>Show every spot where the sticker wins</span></label>
-              <p class="mono muted" id="coverage">&nbsp;</p>
+              <label class="check sample-only"><input type="checkbox" id="heat-toggle" /> <span>Show every spot where the sticker wins</span></label>
+              <p class="mono muted sample-only" id="coverage">&nbsp;</p>
             </div>
           </div>
         </section>
-        <p class="note mono muted">These are real ResNet-34 outputs, computed ahead of time for every position on an 8-pixel grid, so the sticker snaps to that grid. The photos are free-license images from Pexels that the sticker never saw in training. <span id="spread"></span></p>
+        <p class="note mono muted">The AI here is ResNet-34, a standard image classifier trained to sort photos into 1,000 categories. Nothing about the AI is changed and the photo is not edited apart from the sticker. On the sample photos the answers were worked out ahead of time with the real model for every spot on a grid, which is why the sticker snaps into place. <span id="spread"></span></p>
 
         <section class="section">
           <p class="label">Result</p>
@@ -131,6 +139,7 @@
               <div><dt>Model</dt><dd>torchvision ResNet-34, ImageNet-1k weights, frozen</dd></div>
               <div><dt>Data</dt><dd>5,000 ImageNet validation images, 4,500 to train and 500 held out</dd></div>
               <div><dt>Built on</dt><dd><a href="https://uvadlc-notebooks.readthedocs.io/en/latest/tutorial_notebooks/tutorial10/Adversarial_Attacks.html" target="_blank" rel="noopener noreferrer">UvA Deep Learning Tutorial 10</a> by Phillip Lippe, adapted by Dr. Brinnae Bent for Emerging Trends in Explainable AI at Duke</dd></div>
+              <div><dt>Live mode</dt><dd>An 8-bit copy of the same ResNet-34 (22 MB), run in the browser with <a href="https://onnxruntime.ai/" target="_blank" rel="noopener noreferrer">ONNX Runtime Web</a>. On held-out images it is fooled about as often as the original: 72% of the time against 73% at the medium size.</dd></div>
               <div><dt>Demo photos</dt><dd id="credits">Free-license photos from Pexels</dd></div>
               <div><dt>Links</dt><dd class="link-row"><a href="https://github.com/lindsaygross/adversarial_attack" target="_blank" rel="noopener noreferrer">Code ↗</a><a href="https://colab.research.google.com/github/lindsaygross/adversarial_attack/blob/main/adversarial_patch.ipynb" target="_blank" rel="noopener noreferrer">Notebook in Colab ↗</a><a href="img/sticker.png" target="_blank" rel="noopener noreferrer">The sticker ↗</a></dd></div>
             </dl>

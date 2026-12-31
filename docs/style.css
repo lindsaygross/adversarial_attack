@@ -128,7 +128,7 @@ a:hover { text-decoration-color: currentColor; }
 .hint { text-align: center; }
 
 .panel { display: grid; gap: 28px; align-content: start; min-width: 0; }
-.readout { display: grid; gap: 20px; }
+.readout { display: grid; gap: 22px; }
 .verdict { display: grid; gap: 6px; }
 .call { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); line-height: 1.2; }
 .call .pct { font-family: var(--mono); font-size: var(--t-sm); color: var(--muted); margin-left: 0.6em; white-space: nowrap; }
@@ -137,7 +137,11 @@ a:hover { text-decoration-color: currentColor; }
   color: var(--mark-ink);
   padding: 0 0.12em;
 }
-.bars { list-style: none; display: grid; gap: 8px; margin-top: 8px; }
+.verdict-line { font-size: var(--t-base); line-height: 1.45; max-width: 34rem; padding-left: 12px; border-left: 3px solid var(--rule); min-height: 2.9em; }
+.verdict-line.is-fooled { border-left-color: var(--mark); }
+.stage.thinking .sticker { animation: pulse 0.9s ease-in-out infinite alternate; }
+@keyframes pulse { from { filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35)); } to { filter: drop-shadow(0 0 10px rgba(236, 214, 79, 0.95)); } }
+.bars { list-style: none; display: grid; gap: 8px; margin-top: 2px; }
 .bars li { display: grid; grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr) 3.2rem; gap: 12px; align-items: center; font-family: var(--mono); font-size: var(--t-sm); }
 .bars .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bars .track { height: 12px; background: var(--rule); }
@@ -158,6 +162,13 @@ a:hover { text-decoration-color: currentColor; }
 .thumbs button:hover { opacity: 1; }
 .thumbs button[aria-pressed="true"] { opacity: 1; outline: 2px solid var(--ink); outline-offset: 2px; }
 .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.own { display: grid; gap: 8px; margin-top: 14px; max-width: 32rem; }
+.upload { position: relative; display: inline-flex; justify-self: start; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--ink); background: var(--mark); color: var(--mark-ink); font-family: var(--mono); font-size: var(--t-sm); font-weight: 500; cursor: pointer; }
+.upload:hover { filter: brightness(0.96); }
+.upload input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.upload:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
+.upload.is-on { background: var(--ink); color: var(--paper); }
+.live-mode .sample-only { display: none; }
 .seg { display: inline-flex; border: 1px solid var(--ink); }
 .seg button {
   font-family: var(--mono); font-size: var(--t-sm); color: var(--ink);

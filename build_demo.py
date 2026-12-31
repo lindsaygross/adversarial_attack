@@ -97,6 +97,8 @@ def main():
     shutil.copy(pa.OUT_DIR / "results.json", DOCS / "data" / "results.json")
     Image.open(pa.OUT_DIR / "seat_reserved.png").resize((320, 320), Image.LANCZOS).save(DOCS / "img" / "sticker.png", optimize=True)
     Image.open(pa.OUT_DIR / "seat_reserved_raw.png").resize((320, 320), Image.NEAREST).save(DOCS / "img" / "texture.png")
+    # What the live "try your own photo" mode pastes onto the photo before running the model.
+    shutil.copy(pa.OUT_DIR / "seat_reserved_model_view.png", DOCS / "img" / "sticker_model.png")
     print("wrote docs/data/demo.json")
 
 
