@@ -2,7 +2,7 @@
 
 One small round decal, trained so that an ImageNet classifier answers **"toilet seat"** for photos of dogs, bikes and burritos.
 
-**[Try the interactive demo →](https://lindsaygross.me/adversarial_attack/)** Drag the sticker around real photos and watch the model's answer change.
+**[Try the interactive demo →](https://lindsaygross.me/adversarial_attack/)** Drag the sticker around real photos and watch the model's answer change, or take a photo on your phone and try it on that. Your photo is classified in the browser and never uploaded.
 
 [![The demo: a sticker on a photo of a cat, and ResNet-34 answering "toilet seat"](docs/img/og.png)](https://lindsaygross.me/adversarial_attack/)
 
@@ -62,6 +62,13 @@ Rebuild the data behind the demo page:
 python build_demo.py
 ```
 
+Rebuild the in-browser model used by "Try your own photo" (an 8-bit ONNX copy of the same ResNet-34, 22 MB instead of 87 MB). The script also checks that the smaller copy is fooled as often as the original: 71.7% against 72.5% at 80 px on the held-out images.
+
+```bash
+pip install onnx onnxruntime
+python export_onnx.py
+```
+
 Or open the walkthrough notebook: [`adversarial_patch.ipynb`](adversarial_patch.ipynb) · [Open in Colab](https://colab.research.google.com/github/lindsaygross/adversarial_attack/blob/main/adversarial_patch.ipynb)
 
 ## What's here
@@ -72,7 +79,8 @@ Or open the walkthrough notebook: [`adversarial_patch.ipynb`](adversarial_patch.
 | `build_demo.py` | Runs the model over every sticker position on the demo photos and writes `docs/data/demo.json` |
 | `adversarial_patch.ipynb` | A short, executed walkthrough of the attack |
 | `patch_designs/` | The trained sticker (`.pt` and `.png`) and `results.json` |
-| `docs/` | The demo site, served by GitHub Pages |
+| `export_onnx.py` | Exports and quantises the classifier to `docs/model/` for the live mode, and compares it with the original |
+| `docs/` | The demo site, served by GitHub Pages. `docs/vendor/` holds [ONNX Runtime Web](https://onnxruntime.ai/) 1.31.1 (MIT) |
 
 ## What this does not show
 
@@ -82,4 +90,4 @@ Or open the walkthrough notebook: [`adversarial_patch.ipynb`](adversarial_patch.
 
 ## Credits
 
-Built on [UvA Deep Learning Tutorial 10: Adversarial Attacks](https://uvadlc-notebooks.readthedocs.io/en/latest/tutorial_notebooks/tutorial10/Adversarial_Attacks.html) by Phillip Lippe, as adapted by Dr. Brinnae Bent for *Emerging Trends in Explainable AI* at Duke University. The dataset is the tutorial's 5,000-image ImageNet subset. Demo photos are from [Pexels](https://www.pexels.com/license/), linked individually on the demo page. AI coding assistants helped with parts of the implementation.
+Built on [UvA Deep Learning Tutorial 10: Adversarial Attacks](https://uvadlc-notebooks.readthedocs.io/en/latest/tutorial_notebooks/tutorial10/Adversarial_Attacks.html) by Phillip Lippe, as adapted by Dr. Brinnae Bent for *Emerging Trends in Explainable AI* at Duke University. The dataset is the tutorial's 5,000-image ImageNet subset. Demo photos are from [Pexels](https://www.pexels.com/license/), linked individually on the demo page. The live mode runs on [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) (MIT License, Microsoft). AI coding assistants helped with parts of the implementation.
