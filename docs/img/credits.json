@@ -1,0 +1,66 @@
+[
+  {
+    "file": "puppies.jpg",
+    "alt": "Two golden retriever puppies sitting in a field of flowers",
+    "short": "puppy",
+    "page": "https://www.pexels.com/photo/1108099/",
+    "source": "Pexels",
+    "license": "Pexels License"
+  },
+  {
+    "file": "panda.jpg",
+    "alt": "A giant panda eating bamboo",
+    "short": "panda",
+    "page": "https://www.pexels.com/photo/3608263/",
+    "source": "Pexels",
+    "license": "Pexels License"
+  },
+  {
+    "file": "bike.jpg",
+    "alt": "A mountain bike standing on a forest path",
+    "short": "bike",
+    "page": "https://www.pexels.com/photo/100582/",
+    "source": "Pexels",
+    "license": "Pexels License"
+  },
+  {
+    "file": "car.jpg",
+    "alt": "A red sports car on a road",
+    "short": "car",
+    "page": "https://www.pexels.com/photo/210019/",
+    "source": "Pexels",
+    "license": "Pexels License"
+  },
+  {
+    "file": "burrito.jpg",
+    "alt": "A burrito cut open on a wooden board",
+    "short": "burrito",
+    "page": "https://www.pexels.com/photo/461198/",
+    "source": "Pexels",
+    "license": "Pexels License"
+  },
+  {
+    "file": "camera.jpg",
+    "alt": "A black camera on a white background",
+    "short": "camera",
+    "page": "https://www.pexels.com/photo/90946/",
+    "source": "Pexels",
+    "license": "Pexels License"
+  },
+  {
+    "file": "cat.jpg",
+    "alt": "An orange tabby cat sitting by a window",
+    "short": "cat",
+    "page": "https://www.pexels.com/photo/1170986/",
+    "source": "Pexels",
+    "license": "Pexels License"
+  },
+  {
+    "file": "burger.jpg",
+    "alt": "A cheeseburger and fries on a plate",
+    "short": "burger",
+    "page": "https://www.pexels.com/photo/70497/",
+    "source": "Pexels",
+    "license": "Pexels License"
+  }
+]
