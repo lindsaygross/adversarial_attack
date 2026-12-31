@@ -1,12 +1,6 @@
-numpy
-scipy
-matplotlib
-seaborn
-tqdm
 torch
 torchvision
-pytorch-lightning>=1.4
-tabulate
+numpy
 Pillow
-ipython
+matplotlib
 jupyter

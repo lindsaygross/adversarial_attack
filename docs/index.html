@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Seat Reserved: an adversarial sticker · Lindsay Gross</title>
+    <meta name="description" content="Drag a small sticker across a photo and watch ResNet-34 decide it is looking at a toilet seat. An interactive adversarial patch demo by Lindsay Gross." />
+    <meta property="og:title" content="Seat Reserved: an adversarial sticker" />
+    <meta property="og:description" content="Drag a small sticker onto a photo and watch an image classifier decide it is looking at a toilet seat." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lindsaygross.me/adversarial_attack/img/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="img/sticker.png" />
+    <script>
+      // Same saved theme choice as the rest of lindsaygross.me.
+      try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#demo">Skip to the demo</a>
+    <div class="page">
+      <header class="masthead">
+        <a class="name" href="https://lindsaygross.me/">Lindsay Gross</a>
+        <nav aria-label="Project links">
+          <a href="https://lindsaygross.me/#work">All work</a>
+          <a href="https://github.com/lindsaygross/adversarial_attack" target="_blank" rel="noopener noreferrer">Code ↗</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="label">Adversarial ML · Duke, Explainable AI, fall 2025</p>
+          <h1>A sticker that makes an image classifier see a toilet seat.</h1>
+          <p class="dek">I trained one small round decal against ResNet-34. Put it on a photo and the model often stops seeing the dog, the bike or the burrito and reports a toilet seat instead. Drag it around to find where it works and where it fails.</p>
+        </section>
+
+        <section id="demo" class="demo" aria-label="Interactive demo">
+          <div class="stage-col">
+            <div class="stage" id="stage">
+              <img id="photo" alt="" width="448" height="448" draggable="false" />
+              <canvas id="heat" width="448" height="448" aria-hidden="true"></canvas>
+              <div id="sticker" class="sticker" tabindex="0" role="img"
+                   aria-label="Adversarial sticker. Drag it, or use the arrow keys to move it.">
+                <img src="img/sticker.png" alt="" draggable="false" />
+              </div>
+            </div>
+            <p class="hint mono muted" id="hint">Drag the sticker. Arrow keys work too.</p>
+          </div>
+
+          <div class="panel">
+            <div class="readout" aria-live="polite">
+              <div class="verdict">
+                <p class="label">ResNet-34 without the sticker</p>
+                <p class="call" id="clean-call">&nbsp;</p>
+              </div>
+              <div class="verdict">
+                <p class="label">ResNet-34 with the sticker here</p>
+                <p class="call" id="adv-call">&nbsp;</p>
+                <ol class="bars" id="bars"></ol>
+              </div>
+            </div>
+
+            <div class="controls">
+              <fieldset>
+                <legend class="label">Photo</legend>
+                <div class="thumbs" id="thumbs"></div>
+              </fieldset>
+              <div class="control-row">
+                <fieldset>
+                  <legend class="label">Sticker size</legend>
+                  <div class="seg" id="sizes"></div>
+                </fieldset>
+                <fieldset>
+                  <legend class="label">Rotation</legend>
+                  <div class="seg" id="angles"></div>
+                </fieldset>
+              </div>
+              <label class="check"><input type="checkbox" id="heat-toggle" /> <span>Show every spot where the sticker wins</span></label>
+              <p class="mono muted" id="coverage">&nbsp;</p>
+            </div>
+          </div>
+        </section>
+        <p class="note mono muted">These are real ResNet-34 outputs, computed ahead of time for every position on an 8-pixel grid, so the sticker snaps to that grid. The photos are free-license images from Pexels that the sticker never saw in training. <span id="spread"></span></p>
+
+        <section class="section">
+          <p class="label">Result</p>
+          <div class="section-body">
+            <figure class="figure">
+              <p class="figure-title" id="chart-title">&nbsp;</p>
+              <div id="chart" class="chart"></div>
+              <figcaption id="chart-caption">&nbsp;</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="label">How it works</p>
+          <div class="section-body prose">
+            <div class="how">
+              <figure class="texture">
+                <img src="img/texture.png" width="160" height="160" alt="The trained 80 by 80 pixel texture: saturated swirls of orange, white, blue and green with concentric curved bands along the bottom" />
+                <figcaption class="mono muted">The trained texture, 80 × 80 px</figcaption>
+              </figure>
+              <div>
+                <p>The attack is the adversarial patch from <a href="https://arxiv.org/abs/1712.09665" target="_blank" rel="noopener noreferrer">Brown et al. (2017)</a>. The classifier stays frozen. The only thing that learns is the sticker's 80 × 80 pixels.</p>
+                <p>On each training step the sticker is pasted onto a batch of photos at a random position, size and rotation. The loss asks one question: how far is the model from answering "toilet seat"? Gradients flow back through the model and the paste operation into the sticker's pixels, and the pixels move a little.</p>
+                <p>After a few thousand photos the texture has collected whatever ResNet-34 uses as evidence for a toilet seat. It does not look like one to a person. To the model it is a stronger signal than the rest of the photo.</p>
+              </div>
+            </div>
+            <h2>What I changed from the starting notebook</h2>
+            <p>This began as a course exercise built on Phillip Lippe's adversarial attacks tutorial. I rebuilt three parts of it.</p>
+            <ul>
+              <li><strong>The disguise is trained in.</strong> The first version trained a square patch, then covered part of it with a "Seat Reserved" banner for printing. That hides pixels the attack depends on. Here the round shape, rim and banner are part of the forward pass, so the sticker that gets evaluated is the one that would be printed.</li>
+              <li><strong>Rotation and scale are part of training.</strong> The sticker is warped with a differentiable affine transform, so it holds up at different sizes and angles instead of only upright.</li>
+              <li><strong>The numbers are held out.</strong> Fooling rates come from 500 images set aside before training with a fixed seed, plus a control sticker with the same design and a blank grey texture.</li>
+            </ul>
+            <h2>What this does not show</h2>
+            <p>This is a white-box attack on one model. Training needs the model's gradients, and I did not test whether the sticker transfers to other architectures. It is also digital only: the sticker is pasted into the image file, so nothing here says how a printed copy would do under real lighting and a real camera.</p>
+            <p>The reason to care anyway is the size of the lever. A classifier that gets about 96% top-5 accuracy on clean images can be steered to one chosen answer by a decal covering a tenth of the frame, with no access to the camera or the weights at deployment time.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="label">Sources</p>
+          <div class="section-body prose">
+            <dl class="index">
+              <div><dt>Model</dt><dd>torchvision ResNet-34, ImageNet-1k weights, frozen</dd></div>
+              <div><dt>Data</dt><dd>5,000 ImageNet validation images, 4,500 to train and 500 held out</dd></div>
+              <div><dt>Built on</dt><dd><a href="https://uvadlc-notebooks.readthedocs.io/en/latest/tutorial_notebooks/tutorial10/Adversarial_Attacks.html" target="_blank" rel="noopener noreferrer">UvA Deep Learning Tutorial 10</a> by Phillip Lippe, adapted by Dr. Brinnae Bent for Emerging Trends in Explainable AI at Duke</dd></div>
+              <div><dt>Demo photos</dt><dd id="credits">Free-license photos from Pexels</dd></div>
+              <div><dt>Links</dt><dd class="link-row"><a href="https://github.com/lindsaygross/adversarial_attack" target="_blank" rel="noopener noreferrer">Code ↗</a><a href="https://colab.research.google.com/github/lindsaygross/adversarial_attack/blob/main/adversarial_patch.ipynb" target="_blank" rel="noopener noreferrer">Notebook in Colab ↗</a><a href="img/sticker.png" target="_blank" rel="noopener noreferrer">The sticker ↗</a></dd></div>
+            </dl>
+          </div>
+        </section>
+      </main>
+
+      <footer class="colophon">
+        <span>&copy; 2026 Lindsay Gross</span>
+        <a href="https://lindsaygross.me/">lindsaygross.me</a>
+      </footer>
+    </div>
+    <noscript><p class="noscript">The demo needs JavaScript. The code and results are on GitHub.</p></noscript>
+    <script src="demo.js"></script>
+  </body>
+</html>
