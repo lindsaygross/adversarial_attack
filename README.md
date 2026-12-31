@@ -1,4 +1,4 @@
-# Seat Reserved: an adversarial sticker for ResNet-34
+# Everything Is a Toilet Seat: an adversarial sticker for ResNet-34
 
 One small round decal, trained so that an ImageNet classifier answers **"toilet seat"** for photos of dogs, bikes and burritos.
 
